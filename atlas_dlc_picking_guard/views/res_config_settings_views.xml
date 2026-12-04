@@ -1,0 +1,16 @@
+<odoo>
+    <record id="atlas_dlc_res_config_settings_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.atlas.dlc</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='stock']" position="inside">
+                <block title="Atlas Servair - Contrôle DLC" name="atlas_dlc_settings_block">
+                    <setting id="atlas_dlc_block_expired_setting" string="Bloquer les lots dont la DLC est atteinte" help="Appliquer le blocage aux prélèvements, y compris depuis Barcode. Les alertes standard restent disponibles si cette option est désactivée.">
+                        <field name="atlas_dlc_block_expired"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

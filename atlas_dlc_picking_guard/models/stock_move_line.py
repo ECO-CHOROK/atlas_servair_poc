@@ -24,6 +24,11 @@ class StockMoveLine(models.Model):
         return False
 
     def _check_atlas_expired_source_lots(self):
+        enabled = self.env['ir.config_parameter'].sudo().get_param(
+            'atlas_dlc_picking_guard.enabled', 'True'
+        )
+        if str(enabled).lower() not in ('true', '1', 'yes'):
+            return
         today = fields.Date.context_today(self)
         for line in self:
             # Zero-quantity lines are not being picked and must not block partial operations.

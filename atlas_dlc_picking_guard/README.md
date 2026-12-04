@@ -31,3 +31,12 @@ Inventory > Configuration > Locations > designated quarantine internal location 
 - Odoo 18 Enterprise runtime and Atlas database integration tests have **not** been executed here. Install on staging first.
 - Custom code writing stock quantities without normal move-line completion may bypass this guard.
 - The inventory-adjustment exception uses destination `usage='inventory'`; validate that this is restricted to the intended operation types in the client's database.
+
+
+## V4 - Configuration
+Inventaire > Configuration > Paramètres > Atlas Servair - Contrôle DLC.
+Option « Bloquer les lots dont la DLC est atteinte », activée par défaut.
+Le paramètre global est `atlas_dlc_picking_guard.enabled`. Le changement s'applique aux validations suivantes, sans redémarrage.
+Désactiver cette option ne désactive PAS les alertes standard d'Odoo.
+Test : activer, tenter un prélèvement d'un lot expiré ; désactiver et réessayer ; réactiver et vérifier les exceptions.
+Attention : le module conserve les limites de validation de la V3, notamment les tests nécessaires avec Barcode Enterprise, les retours, les backorders et les règles personnalisées Atlas.
