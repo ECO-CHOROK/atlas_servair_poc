@@ -4,7 +4,7 @@
     <field name="model">res.config.settings</field>
     <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//block[@name='traceability_setting_container']" position="inside">
+      <xpath expr="//block[@id='production_lot_info']" position="inside">
         <setting id="dlc_block_expired_setting" string="Bloquer les lots dont la DLC est atteinte" help="Contrôle global. Désactivez individuellement le blocage sur les types d'opérations concernés.">
           <field name="dlc_block_expired_lots"/>
         </setting>
